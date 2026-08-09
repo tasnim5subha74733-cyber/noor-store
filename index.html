@@ -3,2433 +3,1884 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7c3aed">
-<meta name="description" content="Noor Store - Modern Online Shopping">
 
-<title>Noor Store 🛍️</title>
+<title>WebCraft Studio | Creative Digital Agency</title>
+
+<meta name="description"
+content="WebCraft Studio - Modern websites, creative design and digital solutions.">
 
 <style>
-/* =========================
-   NOOR STORE - MODERN DESIGN
-========================= */
+
+/* =====================================================
+   GLOBAL
+===================================================== */
 
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
 html{
-  scroll-behavior:smooth;
+    scroll-behavior:smooth;
 }
 
 body{
-  font-family:Arial, Helvetica, sans-serif;
-  background:#f7f7ff;
-  color:#171326;
-  transition:.3s;
-  overflow-x:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
 }
 
-body.dark{
-  background:#0d0b18;
-  color:#fff;
+a{
+    text-decoration:none;
+    color:inherit;
 }
 
 button,
-input{
-  font-family:inherit;
+input,
+textarea{
+    font-family:inherit;
 }
 
-/* =========================
-   LOADING SCREEN
-========================= */
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:auto;
+}
+
+section{
+    scroll-margin-top:90px;
+}
+
+
+/* =====================================================
+   ANIMATED BACKGROUND
+===================================================== */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#6d5dfc;
+    border-radius:50%;
+    filter:blur(150px);
+    opacity:.18;
+    top:-180px;
+    left:-150px;
+    z-index:-2;
+    animation:moveGlow 8s infinite alternate ease-in-out;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#00d4ff;
+    border-radius:50%;
+    filter:blur(150px);
+    opacity:.13;
+    right:-150px;
+    bottom:-150px;
+    z-index:-2;
+    animation:moveGlow2 10s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow{
+    from{transform:translate(0,0);}
+    to{transform:translate(180px,120px);}
+}
+
+@keyframes moveGlow2{
+    from{transform:translate(0,0);}
+    to{transform:translate(-150px,-100px);}
+}
+
+
+/* =====================================================
+   LOADER
+===================================================== */
 
 #loader{
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:
-    radial-gradient(circle at 20% 20%,#a855f7 0,transparent 30%),
-    radial-gradient(circle at 80% 80%,#06b6d4 0,transparent 30%),
-    linear-gradient(135deg,#4c1d95,#7c3aed,#db2777);
-  transition:opacity .7s, visibility .7s;
+    position:fixed;
+    inset:0;
+    background:#050816;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:99999;
+    transition:1s;
 }
 
 #loader.hide{
-  opacity:0;
-  visibility:hidden;
+    opacity:0;
+    visibility:hidden;
 }
 
 .loader-box{
-  text-align:center;
-  color:white;
+    width:90%;
+    max-width:420px;
+    text-align:center;
 }
 
 .loader-logo{
-  width:105px;
-  height:105px;
-  margin:auto;
-  border-radius:30px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:48px;
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.4);
-  box-shadow:
-    0 0 25px rgba(255,255,255,.35),
-    0 0 70px rgba(255,255,255,.15);
-  animation:logoFloat 2s infinite ease-in-out;
-  backdrop-filter:blur(15px);
+    width:90px;
+    height:90px;
+    margin:auto;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    background:linear-gradient(135deg,#6d5dfc,#00d4ff);
+    box-shadow:0 0 45px rgba(0,212,255,.35);
+    animation:loaderFloat 2s infinite;
 }
 
 .loader-box h1{
-  margin-top:20px;
-  font-size:32px;
-  letter-spacing:3px;
+    margin-top:25px;
+    font-size:32px;
 }
 
 .loader-box p{
-  margin-top:8px;
-  opacity:.85;
+    color:#9ca3af;
+    margin-top:8px;
 }
 
-.loader-bar{
-  width:190px;
-  height:5px;
-  margin:25px auto 0;
-  border-radius:20px;
-  background:rgba(255,255,255,.2);
-  overflow:hidden;
+.loader-progress{
+    height:6px;
+    width:100%;
+    background:#1f2937;
+    border-radius:20px;
+    margin-top:25px;
+    overflow:hidden;
 }
 
-.loader-bar span{
-  display:block;
-  width:50%;
-  height:100%;
-  background:white;
-  border-radius:20px;
-  animation:loading 1.4s infinite;
+.loader-progress span{
+    display:block;
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#6d5dfc,#00d4ff);
+    animation:loading 2.3s forwards;
 }
 
 @keyframes loading{
-  0%{transform:translateX(-100%)}
-  100%{transform:translateX(250%)}
+    to{width:100%;}
 }
 
-@keyframes logoFloat{
-  0%,100%{transform:translateY(0) rotate(0)}
-  50%{transform:translateY(-10px) rotate(4deg)}
+@keyframes loaderFloat{
+    50%{transform:translateY(-12px) rotate(3deg);}
 }
 
-/* =========================
-   PARTICLES
-========================= */
 
-.particles{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-}
-
-.particle{
-  position:absolute;
-  width:5px;
-  height:5px;
-  background:white;
-  border-radius:50%;
-  opacity:.5;
-  animation:particleMove linear infinite;
-}
-
-@keyframes particleMove{
-  from{
-    transform:translateY(110vh);
-  }
-  to{
-    transform:translateY(-10vh);
-  }
-}
-
-/* =========================
+/* =====================================================
    HEADER
-========================= */
+===================================================== */
 
 header{
-  position:sticky;
-  top:0;
-  z-index:1000;
-  padding:12px 5%;
-  background:rgba(255,255,255,.82);
-  border-bottom:1px solid rgba(124,58,237,.1);
-  backdrop-filter:blur(18px);
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(5,8,22,.65);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(255,255,255,.08);
 }
 
-body.dark header{
-  background:rgba(13,11,24,.82);
-}
-
-.navbar{
-  max-width:1250px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
+.nav{
+    min-height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
-  color:inherit;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:.5px;
 }
 
-.logo-icon{
-  width:45px;
-  height:45px;
-  border-radius:14px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:23px;
-  background:linear-gradient(135deg,#7c3aed,#ec4899,#06b6d4);
-  color:white;
-  box-shadow:0 8px 25px rgba(124,58,237,.3);
+.logo span{
+    background:linear-gradient(90deg,#8b7cff,#00d4ff);
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-.logo-text{
-  font-size:21px;
-  font-weight:900;
-  background:linear-gradient(90deg,#7c3aed,#db2777,#0891b2);
-  -webkit-background-clip:text;
-  color:transparent;
+nav{
+    display:flex;
+    align-items:center;
+    gap:5px;
 }
 
-.nav-links{
-  display:flex;
-  align-items:center;
-  gap:8px;
+nav a{
+    padding:10px 15px;
+    color:#cbd5e1;
+    border-radius:10px;
+    transition:.3s;
+    font-weight:600;
 }
 
-.nav-links a,
-.nav-button{
-  border:0;
-  background:none;
-  color:inherit;
-  text-decoration:none;
-  font-weight:700;
-  padding:10px 13px;
-  border-radius:12px;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.nav-links a:hover,
-.nav-button:hover{
-  background:rgba(124,58,237,.1);
-  color:#7c3aed;
-}
-
-.nav-actions{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.icon-btn{
-  width:42px;
-  height:42px;
-  border:0;
-  border-radius:13px;
-  cursor:pointer;
-  background:rgba(124,58,237,.1);
-  font-size:18px;
-  color:inherit;
-}
-
-.cart-btn{
-  position:relative;
-}
-
-.cart-count{
-  position:absolute;
-  top:-4px;
-  right:-4px;
-  min-width:20px;
-  height:20px;
-  padding:0 5px;
-  border-radius:20px;
-  background:#ec4899;
-  color:white;
-  font-size:11px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+nav a:hover{
+    color:white;
+    background:rgba(255,255,255,.08);
 }
 
 .menu-btn{
-  display:none;
+    display:none;
+    border:0;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:24px;
+    padding:7px 12px;
+    border-radius:10px;
 }
 
-/* =========================
+
+/* =====================================================
    HERO
-========================= */
+===================================================== */
 
 .hero{
-  min-height:620px;
-  padding:80px 5%;
-  position:relative;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  background:
-    radial-gradient(circle at 10% 10%,rgba(168,85,247,.22),transparent 30%),
-    radial-gradient(circle at 90% 70%,rgba(6,182,212,.18),transparent 30%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    padding-top:80px;
 }
 
-.hero-inner{
-  max-width:1250px;
-  width:100%;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:50px;
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:50px;
+    align-items:center;
 }
 
 .badge{
-  display:inline-flex;
-  padding:8px 15px;
-  border-radius:30px;
-  background:rgba(124,58,237,.1);
-  color:#7c3aed;
-  font-weight:800;
-  margin-bottom:18px;
+    display:inline-flex;
+    padding:8px 15px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:#b9b4ff;
+    margin-bottom:22px;
+    animation:pulse 2.5s infinite;
+}
+
+@keyframes pulse{
+    50%{
+        box-shadow:0 0 25px rgba(109,93,252,.2);
+    }
 }
 
 .hero h1{
-  font-size:clamp(42px,6vw,76px);
-  line-height:1;
-  margin-bottom:20px;
+    font-size:clamp(45px,7vw,78px);
+    line-height:1.03;
+    letter-spacing:-3px;
 }
 
 .gradient-text{
-  background:linear-gradient(90deg,#7c3aed,#ec4899,#06b6d4);
-  -webkit-background-clip:text;
-  color:transparent;
+    background:linear-gradient(90deg,#8b7cff,#00d4ff);
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-.hero p{
-  max-width:600px;
-  font-size:18px;
-  line-height:1.7;
-  opacity:.75;
+.hero-description{
+    max-width:650px;
+    color:#9ca3af;
+    font-size:18px;
+    margin-top:25px;
+    line-height:1.8;
 }
 
 .hero-buttons{
-  margin-top:30px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
+    display:flex;
+    gap:14px;
+    margin-top:30px;
+    flex-wrap:wrap;
 }
 
-.primary-btn,
-.secondary-btn{
-  border:0;
-  padding:14px 22px;
-  border-radius:15px;
-  font-weight:800;
-  cursor:pointer;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  transition:.25s;
+.btn{
+    padding:14px 22px;
+    border-radius:12px;
+    font-weight:700;
+    display:inline-block;
+    transition:.3s;
 }
 
-.primary-btn{
-  color:white;
-  background:linear-gradient(135deg,#7c3aed,#ec4899);
-  box-shadow:0 12px 30px rgba(124,58,237,.3);
+.btn-primary{
+    background:linear-gradient(90deg,#6d5dfc,#00aeea);
+    box-shadow:0 10px 30px rgba(0,174,234,.18);
 }
 
-.secondary-btn{
-  color:inherit;
-  background:rgba(124,58,237,.1);
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 35px rgba(0,174,234,.3);
 }
 
-.primary-btn:hover,
-.secondary-btn:hover{
-  transform:translateY(-3px);
+.btn-outline{
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.04);
 }
 
-/* Hero visual */
-
-.hero-visual{
-  min-height:420px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
+.btn-outline:hover{
+    background:white;
+    color:#050816;
 }
 
-.orb{
-  width:310px;
-  height:310px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#7c3aed,#ec4899,#06b6d4);
-  filter:blur(1px);
-  box-shadow:
-    0 0 50px rgba(124,58,237,.3),
-    0 0 100px rgba(236,72,153,.15);
-  animation:orb 5s ease-in-out infinite;
+
+/* =====================================================
+   HERO CODE CARD
+===================================================== */
+
+.code-wrapper{
+    position:relative;
+    min-height:430px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
-.hero-card{
-  position:absolute;
-  width:280px;
-  padding:30px;
-  border-radius:28px;
-  color:white;
-  text-align:center;
-  background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.35);
-  backdrop-filter:blur(20px);
-  box-shadow:0 30px 80px rgba(0,0,0,.2);
+.code-card{
+    width:100%;
+    max-width:450px;
+    background:rgba(15,23,42,.85);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:24px;
+    padding:25px;
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.4),
+        0 0 50px rgba(109,93,252,.1);
+    transform:rotate(2deg);
+    animation:cardFloat 5s infinite ease-in-out;
 }
 
-.hero-card .big-icon{
-  font-size:70px;
-  margin-bottom:10px;
+@keyframes cardFloat{
+    0%,100%{transform:translateY(0) rotate(2deg);}
+    50%{transform:translateY(-15px) rotate(-2deg);}
 }
 
-.hero-card h3{
-  font-size:25px;
+.window-top{
+    display:flex;
+    gap:7px;
+    margin-bottom:25px;
 }
 
-@keyframes orb{
-  0%,100%{transform:scale(1) rotate(0)}
-  50%{transform:scale(1.08) rotate(8deg)}
+.window-top i{
+    width:11px;
+    height:11px;
+    background:#475569;
+    border-radius:50%;
 }
 
-/* =========================
-   SECTIONS
-========================= */
-
-section{
-  scroll-margin-top:90px;
+.code{
+    font-family:monospace;
+    line-height:2;
+    color:#cbd5e1;
+    font-size:14px;
 }
+
+.code .purple{
+    color:#c084fc;
+}
+
+.code .blue{
+    color:#67e8f9;
+}
+
+.code .green{
+    color:#86efac;
+}
+
+.code .yellow{
+    color:#fde68a;
+}
+
+.floating{
+    position:absolute;
+    padding:14px 18px;
+    border-radius:15px;
+    background:rgba(255,255,255,.07);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.1);
+    animation:floatBox 4s infinite ease-in-out;
+}
+
+.float-one{
+    top:40px;
+    right:0;
+}
+
+.float-two{
+    bottom:45px;
+    left:0;
+    animation-delay:1s;
+}
+
+@keyframes floatBox{
+    50%{transform:translateY(-12px);}
+}
+
+
+/* =====================================================
+   SECTION TITLES
+===================================================== */
 
 .section{
-  padding:80px 5%;
-}
-
-.section-inner{
-  max-width:1250px;
-  margin:auto;
+    padding:110px 0;
 }
 
 .section-title{
-  text-align:center;
-  margin-bottom:35px;
+    text-align:center;
+    margin-bottom:55px;
 }
 
-.section-title span{
-  color:#7c3aed;
-  font-weight:800;
+.section-title small{
+    color:#00d4ff;
+    font-weight:bold;
 }
 
 .section-title h2{
-  font-size:38px;
-  margin:7px 0;
+    font-size:42px;
+    margin-top:10px;
 }
 
 .section-title p{
-  opacity:.65;
+    color:#9ca3af;
+    margin-top:12px;
 }
 
-/* =========================
-   SEARCH
-========================= */
 
-.search-box{
-  max-width:650px;
-  margin:0 auto 35px;
-  position:relative;
+/* =====================================================
+   SERVICES
+===================================================== */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
 }
 
-.search-box input{
-  width:100%;
-  padding:16px 50px 16px 18px;
-  border-radius:17px;
-  border:1px solid rgba(124,58,237,.15);
-  outline:none;
-  background:white;
-  color:#222;
-  font-size:16px;
-  box-shadow:0 10px 30px rgba(0,0,0,.05);
+.service{
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.35s;
 }
 
-body.dark .search-box input{
-  background:#181426;
-  color:white;
+.service:hover{
+    transform:translateY(-8px);
+    background:rgba(255,255,255,.06);
+    border-color:rgba(0,212,255,.25);
+    box-shadow:0 20px 50px rgba(0,0,0,.25);
 }
 
-.search-box span{
-  position:absolute;
-  right:18px;
-  top:50%;
-  transform:translateY(-50%);
+.service-icon{
+    width:60px;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    border-radius:17px;
+    background:linear-gradient(135deg,rgba(109,93,252,.2),rgba(0,212,255,.15));
+    margin-bottom:22px;
 }
 
-/* =========================
-   CATEGORY FILTER
-========================= */
-
-.categories{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-bottom:30px;
+.service h3{
+    font-size:21px;
+    margin-bottom:10px;
 }
 
-.category-btn{
-  border:0;
-  padding:10px 17px;
-  border-radius:30px;
-  background:rgba(124,58,237,.08);
-  color:inherit;
-  cursor:pointer;
-  font-weight:700;
+.service p{
+    color:#9ca3af;
+    line-height:1.7;
 }
 
-.category-btn.active,
-.category-btn:hover{
-  color:white;
-  background:linear-gradient(135deg,#7c3aed,#ec4899);
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
 }
 
-/* =========================
-   PRODUCTS
-========================= */
-
-.products-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:22px;
+.about-visual{
+    min-height:420px;
+    border-radius:28px;
+    background:
+        linear-gradient(135deg,rgba(109,93,252,.15),rgba(0,212,255,.08));
+    border:1px solid rgba(255,255,255,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
 }
 
-.product-card{
-  overflow:hidden;
-  border-radius:23px;
-  background:white;
-  border:1px solid rgba(124,58,237,.08);
-  box-shadow:0 12px 35px rgba(20,10,50,.07);
-  transition:.3s;
+.about-circle{
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    border:2px solid rgba(0,212,255,.3);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:90px;
+    animation:spin 12s linear infinite;
 }
 
-body.dark .product-card{
-  background:#171322;
-  border-color:rgba(255,255,255,.06);
+@keyframes spin{
+    to{transform:rotate(360deg);}
 }
 
-.product-card:hover{
-  transform:translateY(-7px);
-  box-shadow:0 20px 45px rgba(124,58,237,.15);
+.about-content h2{
+    font-size:42px;
+    margin-bottom:20px;
 }
 
-.product-image{
-  height:230px;
-  overflow:hidden;
-  position:relative;
-  background:linear-gradient(135deg,#ede9fe,#fce7f3);
+.about-content p{
+    color:#9ca3af;
+    line-height:1.8;
+    margin-bottom:15px;
 }
 
-.product-image img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:.5s;
+.checks{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:25px;
 }
 
-.product-card:hover .product-image img{
-  transform:scale(1.07);
+.check{
+    padding:13px;
+    background:rgba(255,255,255,.04);
+    border-radius:10px;
+    color:#dbeafe;
 }
 
-.product-tag{
-  position:absolute;
-  top:12px;
-  left:12px;
-  padding:6px 10px;
-  border-radius:20px;
-  background:white;
-  color:#7c3aed;
-  font-size:11px;
-  font-weight:900;
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-top:50px;
 }
 
-.product-info{
-  padding:18px;
+.stat{
+    text-align:center;
+    padding:25px;
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:17px;
+    background:rgba(255,255,255,.03);
 }
 
-.product-info h3{
-  font-size:18px;
-  margin-bottom:7px;
+.stat h3{
+    font-size:34px;
+    color:#67e8f9;
 }
 
-.product-info p{
-  font-size:13px;
-  opacity:.6;
-  min-height:38px;
+.stat p{
+    color:#94a3b8;
+    margin-top:5px;
 }
 
-.product-bottom{
-  margin-top:15px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+
+/* =====================================================
+   PROJECTS
+===================================================== */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
 }
 
-.price{
-  font-size:20px;
-  font-weight:900;
-  color:#7c3aed;
+.project{
+    overflow:hidden;
+    border-radius:22px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
+    transition:.35s;
 }
 
-.add-cart{
-  border:0;
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  color:white;
-  background:linear-gradient(135deg,#7c3aed,#ec4899);
-  cursor:pointer;
-  font-size:18px;
+.project:hover{
+    transform:translateY(-7px);
 }
 
-/* =========================
-   FEATURES
-========================= */
-
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.project-image{
+    height:230px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+    background:linear-gradient(135deg,#111b3d,#07192b);
 }
 
-.feature{
-  padding:30px;
-  border-radius:22px;
-  background:linear-gradient(
-    135deg,
-    rgba(124,58,237,.08),
-    rgba(236,72,153,.05)
-  );
-  border:1px solid rgba(124,58,237,.08);
+.project-content{
+    padding:22px;
 }
 
-.feature-icon{
-  font-size:35px;
-  margin-bottom:15px;
+.project-content h3{
+    margin-bottom:8px;
 }
 
-.feature h3{
-  margin-bottom:8px;
+.project-content p{
+    color:#94a3b8;
+    line-height:1.6;
 }
 
-.feature p{
-  opacity:.65;
-  line-height:1.6;
-}
 
-/* =========================
-   PAYMENT
-========================= */
-
-.payment-section{
-  background:linear-gradient(
-    135deg,
-    rgba(124,58,237,.08),
-    rgba(236,72,153,.08)
-  );
-}
-
-.payment-box{
-  max-width:800px;
-  margin:auto;
-  padding:35px;
-  border-radius:28px;
-  background:white;
-  box-shadow:0 20px 60px rgba(0,0,0,.08);
-  text-align:center;
-}
-
-body.dark .payment-box{
-  background:#171322;
-}
-
-.payment-box h2{
-  margin-bottom:10px;
-}
-
-.payment-methods{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:15px;
-  margin:25px 0;
-}
-
-.payment-method{
-  min-width:170px;
-  padding:20px;
-  border-radius:18px;
-  background:rgba(124,58,237,.07);
-}
-
-.payment-method strong{
-  display:block;
-  font-size:18px;
-  margin-top:7px;
-}
-
-.payment-number{
-  font-size:20px;
-  font-weight:900;
-  color:#7c3aed;
-}
-
-/* =========================
+/* =====================================================
    CONTACT
-========================= */
+===================================================== */
 
-.contact-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:25px;
+.contact-box{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:25px;
 }
 
-.contact-card{
-  padding:30px;
-  border-radius:24px;
-  background:white;
-  box-shadow:0 15px 45px rgba(0,0,0,.06);
+.contact-info,
+.contact-form{
+    padding:35px;
+    border-radius:22px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
 }
 
-body.dark .contact-card{
-  background:#171322;
+.contact-info h3{
+    font-size:28px;
+    margin-bottom:12px;
 }
 
-.contact-card h3{
-  margin-bottom:12px;
+.contact-info>p{
+    color:#94a3b8;
+    line-height:1.7;
 }
 
 .contact-item{
-  padding:14px 0;
-  border-bottom:1px solid rgba(124,58,237,.1);
+    padding:15px;
+    margin-top:16px;
+    background:rgba(255,255,255,.04);
+    border-radius:12px;
 }
 
-.contact-item:last-child{
-  border-bottom:0;
+.contact-item strong{
+    display:block;
+    margin-bottom:4px;
 }
 
-/* =========================
-   CART DRAWER
-========================= */
-
-.cart-overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.45);
-  z-index:5000;
-  opacity:0;
-  visibility:hidden;
-  transition:.3s;
+.contact-item span{
+    color:#94a3b8;
 }
 
-.cart-overlay.show{
-  opacity:1;
-  visibility:visible;
+.form-group{
+    margin-bottom:17px;
 }
 
-.cart-drawer{
-  position:absolute;
-  right:0;
-  top:0;
-  width:min(430px,92%);
-  height:100%;
-  background:white;
-  color:#171326;
-  padding:25px;
-  transform:translateX(100%);
-  transition:.35s;
-  overflow:auto;
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:bold;
 }
 
-body.dark .cart-drawer{
-  background:#171322;
-  color:white;
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    background:#080d20;
+    color:white;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:11px;
+    outline:none;
 }
 
-.cart-overlay.show .cart-drawer{
-  transform:translateX(0);
+.form-group textarea{
+    min-height:140px;
+    resize:vertical;
 }
 
-.cart-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:25px;
+.form-group input:focus,
+.form-group textarea:focus{
+    border-color:#00d4ff;
 }
 
-.close-cart{
-  border:0;
-  background:rgba(124,58,237,.1);
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  cursor:pointer;
-  font-size:20px;
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.cta{
+    text-align:center;
+    padding:80px 25px;
+    border-radius:30px;
+    background:
+        linear-gradient(135deg,rgba(109,93,252,.22),rgba(0,212,255,.1));
+    border:1px solid rgba(255,255,255,.1);
 }
 
-.cart-item{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  padding:12px 0;
-  border-bottom:1px solid rgba(124,58,237,.1);
+.cta h2{
+    font-size:44px;
 }
 
-.cart-item img{
-  width:65px;
-  height:65px;
-  object-fit:cover;
-  border-radius:12px;
+.cta p{
+    color:#9ca3af;
+    max-width:600px;
+    margin:15px auto 25px;
 }
 
-.cart-item-info{
-  flex:1;
-}
 
-.cart-item-info h4{
-  font-size:14px;
-}
-
-.cart-item-info p{
-  color:#7c3aed;
-  font-weight:800;
-  margin-top:5px;
-}
-
-.remove-item{
-  border:0;
-  background:none;
-  cursor:pointer;
-  font-size:17px;
-}
-
-.cart-total{
-  margin-top:25px;
-  padding-top:20px;
-  border-top:2px solid rgba(124,58,237,.1);
-  display:flex;
-  justify-content:space-between;
-  font-size:20px;
-  font-weight:900;
-}
-
-.whatsapp-btn{
-  width:100%;
-  margin-top:18px;
-  padding:15px;
-  border:0;
-  border-radius:15px;
-  background:#25d366;
-  color:white;
-  font-weight:900;
-  cursor:pointer;
-}
-
-/* =========================
-   TOAST
-========================= */
-
-#toast{
-  position:fixed;
-  left:50%;
-  bottom:25px;
-  transform:translate(-50%,120px);
-  background:#171326;
-  color:white;
-  padding:13px 20px;
-  border-radius:15px;
-  z-index:10000;
-  opacity:0;
-  transition:.35s;
-  box-shadow:0 10px 30px rgba(0,0,0,.25);
-}
-
-#toast.show{
-  opacity:1;
-  transform:translate(-50%,0);
-}
-
-/* =========================
+/* =====================================================
    FOOTER
-========================= */
+===================================================== */
 
 footer{
-  padding:35px 5%;
-  background:#100b1d;
-  color:white;
-  text-align:center;
+    padding:55px 0 25px;
+    border-top:1px solid rgba(255,255,255,.07);
 }
 
-.footer-logo{
-  font-size:25px;
-  font-weight:900;
-  margin-bottom:10px;
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:35px;
 }
 
-footer p{
-  opacity:.65;
+footer h3{
+    margin-bottom:13px;
 }
 
-.footer-links{
-  margin:20px 0;
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
+footer p,
+.footer-links a{
+    color:#94a3b8;
 }
 
 .footer-links a{
-  color:white;
-  text-decoration:none;
-  opacity:.75;
+    display:block;
+    margin:9px 0;
+    transition:.2s;
 }
 
 .footer-links a:hover{
-  opacity:1;
+    color:white;
+    padding-left:4px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:1000px){
-  .products-grid{
-    grid-template-columns:repeat(3,1fr);
-  }
-
-  .hero-inner{
-    grid-template-columns:1fr;
+.copyright{
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:20px;
     text-align:center;
-  }
-
-  .hero p{
-    margin:auto;
-  }
-
-  .hero-buttons{
-    justify-content:center;
-  }
+    color:#64748b;
 }
 
-@media(max-width:760px){
 
-  header{
-    padding:10px 4%;
-  }
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
 
-  .nav-links{
-    position:absolute;
-    left:4%;
-    right:4%;
-    top:72px;
-    display:none;
-    flex-direction:column;
-    align-items:stretch;
-    padding:12px;
-    border-radius:18px;
-    background:white;
-    box-shadow:0 20px 50px rgba(0,0,0,.15);
-  }
-
-  body.dark .nav-links{
-    background:#171322;
-  }
-
-  .nav-links.show{
-    display:flex;
-  }
-
-  .nav-links a{
-    text-align:center;
-  }
-
-  .menu-btn{
-    display:block;
-  }
-
-  .hero{
-    min-height:auto;
-    padding:70px 5%;
-  }
-
-  .hero-visual{
-    min-height:350px;
-  }
-
-  .orb{
-    width:250px;
-    height:250px;
-  }
-
-  .products-grid{
-    grid-template-columns:repeat(2,1fr);
-    gap:14px;
-  }
-
-  .product-image{
-    height:190px;
-  }
-
-  .features{
-    grid-template-columns:1fr;
-  }
-
-  .contact-grid{
-    grid-template-columns:1fr;
-  }
-
-  .section{
-    padding:60px 5%;
-  }
-
-  .section-title h2{
-    font-size:30px;
-  }
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
 }
 
-@media(max-width:480px){
-
-  .logo-text{
-    font-size:18px;
-  }
-
-  .nav-actions{
-    gap:3px;
-  }
-
-  .icon-btn{
-    width:38px;
-    height:38px;
-  }
-
-  .hero h1{
-    font-size:42px;
-  }
-
-  .hero-card{
-    width:235px;
-  }
-
-  .products-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .product-image{
-    height:160px;
-  }
-
-  .product-info{
-    padding:13px;
-  }
-
-  .product-info h3{
-    font-size:15px;
-  }
-
-  .product-info p{
-    font-size:11px;
-  }
-
-  .price{
-    font-size:17px;
-  }
-
-  .add-cart{
-    width:38px;
-    height:38px;
-  }
-
-  .payment-box,
-  .contact-card{
-    padding:22px;
-  }
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
 }
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:850px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    nav{
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#080d20;
+        display:none;
+        flex-direction:column;
+        padding:15px;
+        border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    nav a{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .contact-box{
+        grid-template-columns:1fr;
+    }
+
+    .services-grid,
+    .projects-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .code-wrapper{
+        min-height:350px;
+    }
+
+    .float-one{
+        right:5px;
+    }
+
+    .float-two{
+        left:5px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+
+@media(max-width:550px){
+
+    .logo{
+        font-size:18px;
+    }
+
+    .hero h1{
+        font-size:46px;
+        letter-spacing:-2px;
+    }
+
+    .hero-description{
+        font-size:16px;
+    }
+
+    .section{
+        padding:75px 0;
+    }
+
+    .section-title h2,
+    .about-content h2{
+        font-size:34px;
+    }
+
+    .services-grid,
+    .projects-grid,
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .checks{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .cta h2{
+        font-size:34px;
+    }
+
+    .contact-info,
+    .contact-form{
+        padding:23px;
+    }
+}
+
 </style>
 </head>
 
+
 <body>
 
-<!-- =========================
-     LOADING SCREEN
-========================= -->
+
+<!-- =====================================================
+     LOADER
+===================================================== -->
 
 <div id="loader">
 
-  <div class="particles">
-    <span class="particle" style="left:10%;animation-duration:7s"></span>
-    <span class="particle" style="left:20%;animation-duration:9s"></span>
-    <span class="particle" style="left:35%;animation-duration:6s"></span>
-    <span class="particle" style="left:50%;animation-duration:8s"></span>
-    <span class="particle" style="left:65%;animation-duration:10s"></span>
-    <span class="particle" style="left:80%;animation-duration:7s"></span>
-    <span class="particle" style="left:90%;animation-duration:11s"></span>
-  </div>
+    <div class="loader-box">
 
-  <div class="loader-box">
-    <div class="loader-logo">🛍️</div>
-    <h1>NOOR STORE</h1>
-    <p>Welcome to a world of style ✨</p>
+        <div class="loader-logo">
+            💻
+        </div>
 
-    <div class="loader-bar">
-      <span></span>
+        <h1>
+            WebCraft Studio
+        </h1>
+
+        <p>
+            Crafting your digital future...
+        </p>
+
+        <div class="loader-progress">
+            <span></span>
+        </div>
+
     </div>
-  </div>
 
 </div>
 
 
-<!-- =========================
+<!-- =====================================================
      HEADER
-========================= -->
+===================================================== -->
 
 <header>
 
-  <nav class="navbar">
+    <div class="container nav">
 
-    <a href="#home" class="logo">
+        <a href="#home" class="logo">
+            💻 WebCraft <span>Studio</span>
+        </a>
 
-      <div class="logo-icon">
-        🛍️
-      </div>
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
 
-      <div class="logo-text">
-        Noor Store
-      </div>
+        <nav id="navMenu">
 
-    </a>
+            <a href="#home">Home</a>
 
+            <a href="#services">Services</a>
 
-    <div class="nav-links" id="navLinks">
+            <a href="#about">About</a>
 
-      <a href="#home">🏠 Home</a>
+            <a href="#projects">Projects</a>
 
-      <a href="#products">🛍️ Products</a>
+            <a href="#contact">Contact</a>
 
-      <a href="#payment">💳 Payment</a>
-
-      <a href="#contact">📞 Contact</a>
-
-      <a href="login.html">👤 Login</a>
-
-      <a href="admin.html">⚙️ Admin</a>
+        </nav>
 
     </div>
-
-
-    <div class="nav-actions">
-
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">
-        🌙
-      </button>
-
-      <button class="icon-btn cart-btn" onclick="openCart()">
-        🛒
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-
-      <button class="icon-btn menu-btn" onclick="toggleMenu()">
-        ☰
-      </button>
-
-    </div>
-
-  </nav>
 
 </header>
 
 
-<!-- =========================
-     HOME
-========================= -->
-
-<main>
+<!-- =====================================================
+     HERO
+===================================================== -->
 
 <section id="home" class="hero">
 
-  <div class="hero-inner">
+    <div class="container hero-grid">
 
-    <div>
+        <div>
 
-      <span class="badge">
-        ✨ New Collection 2026
-      </span>
+            <div class="badge">
+                ✨ Creative Digital Studio
+            </div>
 
-      <h1>
-        Discover Your
-        <span class="gradient-text">
-          Perfect Style
-        </span>
-      </h1>
+            <h1>
+                We Build
+                <span class="gradient-text">
+                    Digital
+                </span>
+                Experiences.
+            </h1>
 
-      <p>
-        Welcome to Noor Store — যেখানে modern fashion,
-        beautiful products এবং smart shopping একসাথে।
-        আপনার পছন্দের product এখন আরও সহজে খুঁজে নিন।
-      </p>
+            <p class="hero-description">
+                WebCraft Studio creates modern,
+                beautiful and high-performance websites
+                that turn ideas into powerful digital
+                experiences.
+            </p>
 
-      <div class="hero-buttons">
+            <div class="hero-buttons">
 
-        <a href="#products" class="primary-btn">
-          🛍️ Shop Now
-        </a>
+                <a href="#projects" class="btn btn-primary">
+                    Explore Projects →
+                </a>
 
-        <a href="#contact" class="secondary-btn">
-          📞 Contact Us
-        </a>
+                <a href="#contact" class="btn btn-outline">
+                    Let's Talk
+                </a>
 
-      </div>
+            </div>
 
-    </div>
-
-
-    <div class="hero-visual">
-
-      <div class="orb"></div>
-
-      <div class="hero-card">
-
-        <div class="big-icon">
-          🛍️
         </div>
 
-        <h3>
-          Noor Store
-        </h3>
 
-        <p>
-          Style • Quality • Trust
-        </p>
+        <div class="code-wrapper">
 
-        <br>
+            <div class="floating float-one">
+                🚀 Fast & Modern
+            </div>
 
-        <span>
-          ✨ Premium Shopping Experience
-        </span>
+            <div class="code-card">
 
-      </div>
+                <div class="window-top">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+
+                <div class="code">
+
+                    <div>
+                        <span class="purple">&lt;website</span>
+                        <span class="blue">modern</span>
+                        <span class="purple">&gt;</span>
+                    </div>
+
+                    <div>
+                        &nbsp;&nbsp;
+                        <span class="purple">&lt;design&gt;</span>
+                        <span class="green">
+                            Creative
+                        </span>
+                        <span class="purple">
+                            &lt;/design&gt;
+                        </span>
+                    </div>
+
+                    <div>
+                        &nbsp;&nbsp;
+                        <span class="purple">
+                            &lt;responsive&gt;
+                        </span>
+                        <span class="yellow">
+                            true
+                        </span>
+                        <span class="purple">
+                            &lt;/responsive&gt;
+                        </span>
+                    </div>
+
+                    <div>
+                        &nbsp;&nbsp;
+                        <span class="purple">
+                            &lt;performance&gt;
+                        </span>
+                        <span class="green">
+                            fast
+                        </span>
+                        <span class="purple">
+                            &lt;/performance&gt;
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="purple">
+                            &lt;/website&gt;
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="floating float-two">
+                ⚡ High Performance
+            </div>
+
+        </div>
 
     </div>
-
-  </div>
 
 </section>
 
 
-<!-- =========================
-     FEATURES
-========================= -->
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section id="services" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <small>WHAT WE DO</small>
+
+            <h2>
+                Our Services
+            </h2>
+
+            <p>
+                Everything you need to build a strong
+                digital presence.
+            </p>
+
+        </div>
+
+
+        <div class="services-grid">
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    🌐
+                </div>
+
+                <h3>
+                    Web Design
+                </h3>
+
+                <p>
+                    Clean, modern and beautiful website
+                    interfaces designed for your audience.
+                </p>
+
+            </div>
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+                    Fast and reliable websites built with
+                    modern web technologies.
+                </p>
+
+            </div>
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    📱
+                </div>
+
+                <h3>
+                    Responsive Design
+                </h3>
+
+                <p>
+                    Perfect experience across mobile,
+                    tablet and desktop devices.
+                </p>
+
+            </div>
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    🛒
+                </div>
+
+                <h3>
+                    E-Commerce
+                </h3>
+
+                <p>
+                    Modern online stores designed to help
+                    businesses sell products online.
+                </p>
+
+            </div>
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Performance
+                </h3>
+
+                <p>
+                    Optimized websites that load quickly
+                    and provide a smooth user experience.
+                </p>
+
+            </div>
+
+
+            <div class="service reveal">
+
+                <div class="service-icon">
+                    🔧
+                </div>
+
+                <h3>
+                    Maintenance
+                </h3>
+
+                <p>
+                    Website updates, improvements and
+                    ongoing technical support.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about" class="section">
+
+    <div class="container about-grid">
+
+
+        <div class="about-visual reveal">
+
+            <div class="about-circle">
+                💻
+            </div>
+
+        </div>
+
+
+        <div class="about-content reveal">
+
+            <small style="color:#00d4ff;font-weight:bold;">
+                ABOUT US
+            </small>
+
+            <h2>
+                Creativity Meets Technology
+            </h2>
+
+            <p>
+                WebCraft Studio is a creative digital
+                studio focused on building modern,
+                responsive and engaging websites.
+            </p>
+
+            <p>
+                Our goal is simple — turn your ideas
+                into digital experiences that look
+                amazing and work smoothly.
+            </p>
+
+
+            <div class="checks">
+
+                <div class="check">
+                    ✓ Modern UI
+                </div>
+
+                <div class="check">
+                    ✓ Mobile Friendly
+                </div>
+
+                <div class="check">
+                    ✓ Fast Loading
+                </div>
+
+                <div class="check">
+                    ✓ Clean Code
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="container stats">
+
+        <div class="stat reveal">
+            <h3>50+</h3>
+            <p>Projects</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>30+</h3>
+            <p>Clients</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>99%</h3>
+            <p>Satisfaction</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>24/7</h3>
+            <p>Support</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROJECTS
+===================================================== -->
+
+<section id="projects" class="section">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <small>OUR WORK</small>
+
+            <h2>
+                Featured Projects
+            </h2>
+
+            <p>
+                A glimpse of what we can create.
+            </p>
+
+        </div>
+
+
+        <div class="projects-grid">
+
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    🛍️
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        E-Commerce Store
+                    </h3>
+
+                    <p>
+                        A modern online shopping experience
+                        with clean product presentation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    🏢
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        Business Website
+                    </h3>
+
+                    <p>
+                        Professional business website with
+                        a strong modern identity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="project reveal">
+
+                <div class="project-image">
+                    🎨
+                </div>
+
+                <div class="project-content">
+
+                    <h3>
+                        Creative Portfolio
+                    </h3>
+
+                    <p>
+                        Stylish portfolio website for
+                        creative professionals.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
 
 <section class="section">
 
-  <div class="section-inner">
+    <div class="container">
 
-    <div class="section-title">
+        <div class="cta reveal">
 
-      <span>WHY NOOR STORE</span>
+            <h2>
+                Have an Idea?
+            </h2>
 
-      <h2>
-        Shopping Made Better
-      </h2>
+            <p>
+                Let's transform your idea into a
+                beautiful digital experience.
+            </p>
 
-      <p>
-        আপনার shopping experience আরও সহজ ও সুন্দর।
-      </p>
+            <a href="#contact" class="btn btn-primary">
+                Start Your Project →
+            </a>
+
+        </div>
 
     </div>
-
-
-    <div class="features">
-
-      <div class="feature">
-
-        <div class="feature-icon">
-          🚚
-        </div>
-
-        <h3>
-          Easy Delivery
-        </h3>
-
-        <p>
-          আপনার পছন্দের product সহজে order করুন।
-        </p>
-
-      </div>
-
-
-      <div class="feature">
-
-        <div class="feature-icon">
-          💎
-        </div>
-
-        <h3>
-          Quality Products
-        </h3>
-
-        <p>
-          সুন্দর ও quality-focused products।
-        </p>
-
-      </div>
-
-
-      <div class="feature">
-
-        <div class="feature-icon">
-          🔒
-        </div>
-
-        <h3>
-          Easy Ordering
-        </h3>
-
-        <p>
-          WhatsApp-এর মাধ্যমে দ্রুত order পাঠাতে পারবেন।
-        </p>
-
-      </div>
-
-    </div>
-
-  </div>
 
 </section>
 
 
-<!-- =========================
-     PRODUCTS
-========================= -->
-
-<section id="products" class="section">
-
-  <div class="section-inner">
-
-    <div class="section-title">
-
-      <span>OUR COLLECTION</span>
-
-      <h2>
-        Featured Products
-      </h2>
-
-      <p>
-        আপনার পছন্দের product খুঁজে নিন।
-      </p>
-
-    </div>
-
-
-    <div class="search-box">
-
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="🔍 Search products..."
-        oninput="searchProducts()"
-      >
-
-      <span>
-        🔍
-      </span>
-
-    </div>
-
-
-    <div class="categories">
-
-      <button
-        class="category-btn active"
-        onclick="filterCategory('all',this)">
-        All
-      </button>
-
-      <button
-        class="category-btn"
-        onclick="filterCategory('shirt',this)">
-        👕 Shirt
-      </button>
-
-      <button
-        class="category-btn"
-        onclick="filterCategory('dress',this)">
-        👗 Dress
-      </button>
-
-      <button
-        class="category-btn"
-        onclick="filterCategory('fashion',this)">
-        ✨ Fashion
-      </button>
-
-      <button
-        class="category-btn"
-        onclick="filterCategory('other',this)">
-        🛍️ Other
-      </button>
-
-    </div>
-
-
-    <div
-      class="products-grid"
-      id="productsGrid">
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
-     PAYMENT
-========================= -->
-
-<section id="payment" class="section payment-section">
-
-  <div class="section-inner">
-
-    <div class="section-title">
-
-      <span>PAYMENT</span>
-
-      <h2>
-        Easy Payment
-      </h2>
-
-      <p>
-        Order করার পর payment details confirm করুন।
-      </p>
-
-    </div>
-
-
-    <div class="payment-box">
-
-      <h2>
-        💳 Payment Methods
-      </h2>
-
-      <p>
-        বর্তমানে available payment method:
-      </p>
-
-
-      <div class="payment-methods">
-
-        <div class="payment-method">
-
-          <div style="font-size:35px;">
-            💗
-          </div>
-
-          <strong>
-            bKash
-          </strong>
-
-          <div class="payment-number">
-            01806330140
-          </div>
-
-        </div>
-
-
-        <div class="payment-method">
-
-          <div style="font-size:35px;">
-            💜
-          </div>
-
-          <strong>
-            Nagad
-          </strong>
-
-          <div class="payment-number">
-            01806330140
-          </div>
-
-        </div>
-
-      </div>
-
-
-      <p style="opacity:.65;">
-        Payment করার আগে order details নিশ্চিত করুন।
-      </p>
-
-
-      <br>
-
-      <a
-        href="payment.html"
-        class="primary-btn">
-        💳 Payment Page
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- =========================
+<!-- =====================================================
      CONTACT
-========================= -->
+===================================================== -->
 
 <section id="contact" class="section">
 
-  <div class="section-inner">
+    <div class="container">
 
-    <div class="section-title">
+        <div class="section-title reveal">
 
-      <span>CONTACT US</span>
+            <small>GET IN TOUCH</small>
 
-      <h2>
-        Let's Talk
-      </h2>
+            <h2>
+                Let's Create Something
+            </h2>
 
-      <p>
-        যেকোনো প্রশ্ন বা order-এর জন্য যোগাযোগ করুন।
-      </p>
+            <p>
+                Tell us about your project.
+            </p>
+
+        </div>
+
+
+        <div class="contact-box">
+
+
+            <div class="contact-info reveal">
+
+                <h3>
+                    Let's Talk
+                </h3>
+
+                <p>
+                    Have a website idea? Send us a message
+                    and let's discuss your project.
+                </p>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        📧 Email
+                    </strong>
+
+                    <span>
+                        hello@webcraftstudio.com
+                    </span>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        📱 Phone
+                    </strong>
+
+                    <span>
+                        +880 1XXXXXXXXX
+                    </span>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <strong>
+                        🌍 Location
+                    </strong>
+
+                    <span>
+                        Bangladesh
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <form class="contact-form reveal"
+                  id="contactForm">
+
+                <div class="form-group">
+
+                    <label>
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        placeholder="Tell us about your project..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
-
-
-    <div class="contact-grid">
-
-      <div class="contact-card">
-
-        <h3>
-          📲 WhatsApp
-        </h3>
-
-        <div class="contact-item">
-          <strong>
-            Order / Support
-          </strong>
-
-          <br>
-
-          01806330140
-        </div>
-
-
-        <a
-          href="https://wa.me/8801806330140"
-          target="_blank"
-          class="primary-btn"
-          style="margin-top:20px;">
-          💬 WhatsApp Now
-        </a>
-
-      </div>
-
-
-      <div class="contact-card">
-
-        <h3>
-          🏪 Noor Store
-        </h3>
-
-        <div class="contact-item">
-          🛍️ Modern Fashion Store
-        </div>
-
-        <div class="contact-item">
-          📦 Easy Ordering
-        </div>
-
-        <div class="contact-item">
-          ✨ Quality Products
-        </div>
-
-        <div class="contact-item">
-          💬 WhatsApp Support
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
 
 </section>
 
-</main>
 
-
-<!-- =========================
-     CART
-========================= -->
-
-<div
-  class="cart-overlay"
-  id="cartOverlay"
-  onclick="closeCartOutside(event)">
-
-  <div class="cart-drawer">
-
-    <div class="cart-head">
-
-      <h2>
-        🛒 Your Cart
-      </h2>
-
-      <button
-        class="close-cart"
-        onclick="closeCart()">
-        ×
-      </button>
-
-    </div>
-
-
-    <div id="cartItems">
-
-      <p style="opacity:.6;text-align:center;">
-        Your cart is empty.
-      </p>
-
-    </div>
-
-
-    <div class="cart-total">
-
-      <span>
-        Total
-      </span>
-
-      <span id="cartTotal">
-        ৳0
-      </span>
-
-    </div>
-
-
-    <button
-      class="whatsapp-btn"
-      onclick="orderWhatsApp()">
-      📲 Order via WhatsApp
-    </button>
-
-  </div>
-
-</div>
-
-
-<!-- =========================
-     TOAST
-========================= -->
-
-<div id="toast">
-  Added to cart 🛒
-</div>
-
-
-<!-- =========================
+<!-- =====================================================
      FOOTER
-========================= -->
+===================================================== -->
 
 <footer>
 
-  <div class="footer-logo">
-    🛍️ Noor Store
-  </div>
+    <div class="container">
 
-  <p>
-    Style • Quality • Trust
-  </p>
+        <div class="footer-grid">
 
 
-  <div class="footer-links">
+            <div>
 
-    <a href="#home">
-      Home
-    </a>
+                <h3>
+                    💻 WebCraft Studio
+                </h3>
 
-    <a href="#products">
-      Products
-    </a>
+                <p>
+                    Building beautiful digital
+                    experiences for the modern web.
+                </p>
 
-    <a href="#payment">
-      Payment
-    </a>
-
-    <a href="#contact">
-      Contact
-    </a>
-
-    <a href="login.html">
-      Login
-    </a>
-
-    <a href="admin.html">
-      Admin
-    </a>
-
-  </div>
+            </div>
 
 
-  <p>
-    © 2026 Noor Store. All Rights Reserved.
-  </p>
+            <div class="footer-links">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+                <a href="#home">
+                    Home
+                </a>
+
+                <a href="#services">
+                    Services
+                </a>
+
+                <a href="#about">
+                    About
+                </a>
+
+                <a href="#projects">
+                    Projects
+                </a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>
+                    Services
+                </h3>
+
+                <a href="#services">
+                    Web Design
+                </a>
+
+                <a href="#services">
+                    Development
+                </a>
+
+                <a href="#services">
+                    E-Commerce
+                </a>
+
+                <a href="#contact">
+                    Contact
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © <span id="year"></span>
+            WebCraft Studio.
+            All Rights Reserved.
+
+        </div>
+
+    </div>
 
 </footer>
 
 
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
 <script>
 
-/* =========================
-   NOOR STORE JAVASCRIPT
-========================= */
-
-
-/* =========================
+/* =====================================================
    LOADER
-========================= */
+===================================================== */
 
-window.addEventListener("load",function(){
+window.addEventListener("load", function(){
 
-  setTimeout(function(){
+    setTimeout(function(){
 
-    document
-      .getElementById("loader")
-      .classList.add("hide");
+        document
+        .getElementById("loader")
+        .classList.add("hide");
 
-  },1800);
+    },2400);
 
 });
 
 
-/* =========================
-   DEFAULT PRODUCTS
-========================= */
-
-const defaultProducts = [
-
-  {
-    id:1,
-    name:"Premium Shirt",
-    price:1290,
-    category:"shirt",
-    image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
-    description:"Modern premium shirt"
-  },
-
-  {
-    id:2,
-    name:"Classic Fashion Shirt",
-    price:1490,
-    category:"shirt",
-    image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80",
-    description:"Smart casual collection"
-  },
-
-  {
-    id:3,
-    name:"Elegant Dress",
-    price:1590,
-    category:"dress",
-    image:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
-    description:"Elegant modern dress"
-  },
-
-  {
-    id:4,
-    name:"Premium Fashion",
-    price:1790,
-    category:"fashion",
-    image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80",
-    description:"Trending fashion"
-  },
-
-  {
-    id:5,
-    name:"Modern Collection",
-    price:1190,
-    category:"fashion",
-    image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
-    description:"Latest collection"
-  },
-
-  {
-    id:6,
-    name:"Stylish Outfit",
-    price:1390,
-    category:"other",
-    image:"https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80",
-    description:"Beautiful stylish outfit"
-  }
-
-];
-
-
-/* =========================
-   PRODUCTS FROM LOCAL STORAGE
-========================= */
-
-let products;
-
-try{
-
-  const savedProducts =
-    localStorage.getItem("products");
-
-  if(savedProducts){
-
-    products =
-      JSON.parse(savedProducts);
-
-    if(!Array.isArray(products) || products.length===0){
-      products = defaultProducts;
-    }
-
-  }else{
-
-    products = defaultProducts;
-
-  }
-
-}catch(error){
-
-  products = defaultProducts;
-
-}
-
-
-/* =========================
-   CART
-========================= */
-
-let cart = [];
-
-try{
-
-  cart =
-    JSON.parse(
-      localStorage.getItem("noorCart")
-    ) || [];
-
-}catch(error){
-
-  cart=[];
-
-}
-
-
-/* =========================
-   DISPLAY PRODUCTS
-========================= */
-
-let currentCategory = "all";
-
-
-function displayProducts(list = products){
-
-  const grid =
-    document.getElementById("productsGrid");
-
-  if(!list.length){
-
-    grid.innerHTML = `
-      <div style="
-        grid-column:1/-1;
-        text-align:center;
-        padding:50px;
-        opacity:.6;
-      ">
-        <div style="font-size:50px;">😔</div>
-        <h3>No products found</h3>
-        <p>Try another search.</p>
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  grid.innerHTML = list.map(product => `
-
-    <div class="product-card">
-
-      <div class="product-image">
-
-        <img
-          src="${product.image}"
-          alt="${escapeHTML(product.name)}"
-          loading="lazy"
-          onerror="this.src='https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=80'"
-        >
-
-        <span class="product-tag">
-          ✨ New
-        </span>
-
-      </div>
-
-
-      <div class="product-info">
-
-        <h3>
-          ${escapeHTML(product.name)}
-        </h3>
-
-        <p>
-          ${escapeHTML(product.description || "Premium quality product")}
-        </p>
-
-
-        <div class="product-bottom">
-
-          <span class="price">
-            ৳${Number(product.price).toLocaleString()}
-          </span>
-
-          <button
-            class="add-cart"
-            onclick="addToCart(${product.id})"
-            aria-label="Add to cart">
-            +
-          </button>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  `).join("");
-
-}
-
-
-/* =========================
-   ESCAPE HTML
-========================= */
-
-function escapeHTML(value){
-
-  return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-
-}
-
-
-/* =========================
-   SEARCH
-========================= */
-
-function searchProducts(){
-
-  const search =
-    document
-      .getElementById("searchInput")
-      .value
-      .toLowerCase()
-      .trim();
-
-
-  let result = products.filter(product => {
-
-    const matchesSearch =
-      product.name
-        .toLowerCase()
-        .includes(search) ||
-
-      (product.description || "")
-        .toLowerCase()
-        .includes(search);
-
-
-    const matchesCategory =
-      currentCategory === "all" ||
-      product.category === currentCategory;
-
-
-    return matchesSearch && matchesCategory;
-
-  });
-
-
-  displayProducts(result);
-
-}
-
-
-/* =========================
-   CATEGORY FILTER
-========================= */
-
-function filterCategory(category,button){
-
-  currentCategory = category;
-
-
-  document
-    .querySelectorAll(".category-btn")
-    .forEach(btn =>
-      btn.classList.remove("active")
-    );
-
-
-  button.classList.add("active");
-
-  searchProducts();
-
-}
-
-
-/* =========================
-   ADD TO CART
-========================= */
-
-function addToCart(id){
-
-  const product =
-    products.find(p => Number(p.id) === Number(id));
-
-  if(!product){
-    showToast("Product not found");
-    return;
-  }
-
-
-  const existing =
-    cart.find(item =>
-      Number(item.id) === Number(id)
-    );
-
-
-  if(existing){
-
-    existing.quantity++;
-
-  }else{
-
-    cart.push({
-      ...product,
-      quantity:1
-    });
-
-  }
-
-
-  saveCart();
-
-  updateCart();
-
-  showToast("Added to cart 🛒");
-
-}
-
-
-/* =========================
-   SAVE CART
-========================= */
-
-function saveCart(){
-
-  localStorage.setItem(
-    "noorCart",
-    JSON.stringify(cart)
-  );
-
-}
-
-
-/* =========================
-   UPDATE CART
-========================= */
-
-function updateCart(){
-
-  const count =
-    cart.reduce(
-      (total,item) =>
-        total + Number(item.quantity || 1),
-      0
-    );
-
-
-  document
-    .getElementById("cartCount")
-    .textContent = count;
-
-
-  const cartItems =
-    document.getElementById("cartItems");
-
-
-  if(!cart.length){
-
-    cartItems.innerHTML = `
-      <p style="
-        opacity:.6;
-        text-align:center;
-        padding:30px 0;
-      ">
-        Your cart is empty 🛒
-      </p>
-    `;
-
-  }else{
-
-    cartItems.innerHTML =
-      cart.map((item,index) => `
-
-        <div class="cart-item">
-
-          <img
-            src="${item.image}"
-            alt=""
-          >
-
-          <div class="cart-item-info">
-
-            <h4>
-              ${escapeHTML(item.name)}
-            </h4>
-
-            <p>
-              ৳${Number(item.price).toLocaleString()}
-              × ${item.quantity}
-            </p>
-
-          </div>
-
-          <button
-            class="remove-item"
-            onclick="removeFromCart(${index})">
-            🗑️
-          </button>
-
-        </div>
-
-      `).join("");
-
-  }
-
-
-  const total =
-    cart.reduce(
-      (sum,item) =>
-        sum +
-        Number(item.price) *
-        Number(item.quantity || 1),
-      0
-    );
-
-
-  document
-    .getElementById("cartTotal")
-    .textContent =
-      "৳" + total.toLocaleString();
-
-}
-
-
-/* =========================
-   REMOVE CART ITEM
-========================= */
-
-function removeFromCart(index){
-
-  cart.splice(index,1);
-
-  saveCart();
-
-  updateCart();
-
-  showToast("Removed from cart");
-
-}
-
-
-/* =========================
-   OPEN CART
-========================= */
-
-function openCart(){
-
-  document
-    .getElementById("cartOverlay")
-    .classList.add("show");
-
-}
-
-
-/* =========================
-   CLOSE CART
-========================= */
-
-function closeCart(){
-
-  document
-    .getElementById("cartOverlay")
-    .classList.remove("show");
-
-}
-
-
-function closeCartOutside(event){
-
-  if(event.target.id === "cartOverlay"){
-
-    closeCart();
-
-  }
-
-}
-
-
-/* =========================
-   WHATSAPP ORDER
-========================= */
-
-function orderWhatsApp(){
-
-  if(!cart.length){
-
-    showToast("Cart is empty 🛒");
-
-    return;
-
-  }
-
-
-  let message =
-    "🛍️ *Noor Store Order*%0A%0A";
-
-
-  cart.forEach((item,index)=>{
-
-    message +=
-      `${index+1}. ${item.name}%0A` +
-      `Quantity: ${item.quantity}%0A` +
-      `Price: ৳${item.price}%0A%0A`;
-
-  });
-
-
-  const total =
-    cart.reduce(
-      (sum,item)=>
-        sum +
-        Number(item.price) *
-        Number(item.quantity),
-      0
-    );
-
-
-  message +=
-    `💰 *Total: ৳${total}*%0A%0A` +
-    `Please confirm my order.`;
-
-
-  const phone =
-    "8801806330140";
-
-
-  window.open(
-    `https://wa.me/${phone}?text=${message}`,
-    "_blank"
-  );
-
-}
-
-
-/* =========================
-   DARK / LIGHT MODE
-========================= */
-
-function toggleTheme(){
-
-  document
-    .body
-    .classList
-    .toggle("dark");
-
-
-  const isDark =
-    document.body.classList.contains("dark");
-
-
-  localStorage.setItem(
-    "noorTheme",
-    isDark ? "dark" : "light"
-  );
-
-
-  document
-    .getElementById("themeBtn")
-    .textContent =
-      isDark ? "☀️" : "🌙";
-
-}
-
-
-/* =========================
-   LOAD THEME
-========================= */
-
-(function(){
-
-  const theme =
-    localStorage.getItem("noorTheme");
-
-
-  if(theme === "dark"){
-
-    document.body.classList.add("dark");
-
-    document
-      .getElementById("themeBtn")
-      .textContent = "☀️";
-
-  }
-
-})();
-
-
-/* =========================
+/* =====================================================
    MOBILE MENU
-========================= */
+===================================================== */
 
-function toggleMenu(){
+const menuBtn =
+document.getElementById("menuBtn");
 
-  document
-    .getElementById("navLinks")
-    .classList.toggle("show");
-
-}
+const navMenu =
+document.getElementById("navMenu");
 
 
-/* Close menu after clicking */
+menuBtn.addEventListener("click",function(){
+
+    navMenu.classList.toggle("active");
+
+});
+
 
 document
-  .querySelectorAll(".nav-links a")
-  .forEach(link => {
+.querySelectorAll("#navMenu a")
+.forEach(function(link){
 
     link.addEventListener("click",function(){
 
-      document
-        .getElementById("navLinks")
-        .classList.remove("show");
+        navMenu.classList.remove("active");
 
     });
 
-  });
+});
 
 
-/* =========================
-   TOAST
-========================= */
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
 
-let toastTimer;
-
-
-function showToast(message){
-
-  const toast =
-    document.getElementById("toast");
+const reveals =
+document.querySelectorAll(".reveal");
 
 
-  toast.textContent = message;
+function revealOnScroll(){
 
-  toast.classList.add("show");
+    const windowHeight =
+    window.innerHeight;
 
+    reveals.forEach(function(element){
 
-  clearTimeout(toastTimer);
+        const top =
+        element.getBoundingClientRect().top;
 
+        if(top < windowHeight - 80){
 
-  toastTimer =
-    setTimeout(()=>{
+            element.classList.add("show");
 
-      toast.classList.remove("show");
+        }
 
-    },2000);
+    });
 
 }
 
 
-/* =========================
-   INITIALIZE
-========================= */
+window.addEventListener(
+    "scroll",
+    revealOnScroll
+);
 
-displayProducts();
-
-updateCart();
+revealOnScroll();
 
 
-/* =========================
-   RELOAD PRODUCTS FROM ADMIN
-========================= */
+/* =====================================================
+   CONTACT FORM
+===================================================== */
 
-window.addEventListener("storage",function(event){
+document
+.getElementById("contactForm")
+.addEventListener("submit",function(e){
 
-  if(event.key === "products"){
+    e.preventDefault();
 
-    try{
+    const name =
+    document.getElementById("name").value;
 
-      const updated =
-        JSON.parse(event.newValue);
+    alert(
+        "Thank you, " +
+        name +
+        "! Your message has been received."
+    );
 
-      if(Array.isArray(updated)){
+    this.reset();
 
-        products = updated;
+});
 
-        searchProducts();
 
-      }
+/* =====================================================
+   YEAR
+===================================================== */
 
-    }catch(error){
+document.getElementById("year")
+.textContent =
+new Date().getFullYear();
 
-      console.log("Product update error");
 
-    }
+/* =====================================================
+   ACTIVE NAVIGATION
+===================================================== */
 
-  }
+const sections =
+document.querySelectorAll("section[id]");
+
+const navLinks =
+document.querySelectorAll("nav a");
+
+
+window.addEventListener("scroll",function(){
+
+    let current = "";
+
+    sections.forEach(function(section){
+
+        const sectionTop =
+        section.offsetTop - 150;
+
+        if(window.scrollY >= sectionTop){
+
+            current =
+            section.getAttribute("id");
+
+        }
+
+    });
+
+
+    navLinks.forEach(function(link){
+
+        link.style.color = "";
+
+        if(
+            link.getAttribute("href") ===
+            "#" + current
+        ){
+
+            link.style.color = "#67e8f9";
+
+        }
+
+    });
 
 });
 
