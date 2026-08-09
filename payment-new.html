@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Noor Store - Payment</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, sans-serif;
+  min-height:100vh;
+  color:#171326;
+  background:
+    radial-gradient(circle at 10% 10%,#e9d5ff,transparent 30%),
+    radial-gradient(circle at 90% 90%,#fbcfe8,transparent 30%),
+    linear-gradient(135deg,#f8f7ff,#fff);
+}
+
+.container{
+  width:min(100%,900px);
+  margin:auto;
+  padding:25px 18px 50px;
+}
+
+/* Header */
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:#171326;
+  font-weight:900;
+  font-size:22px;
+}
+
+.logo-icon{
+  width:45px;
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:14px;
+  color:white;
+  font-size:23px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+}
+
+.home-btn{
+  text-decoration:none;
+  padding:11px 16px;
+  border-radius:13px;
+  color:#7c3aed;
+  background:rgba(124,58,237,.1);
+  font-weight:bold;
+}
+
+/* Main */
+
+.payment-card{
+  background:rgba(255,255,255,.8);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(124,58,237,.12);
+  border-radius:30px;
+  padding:30px;
+  box-shadow:0 25px 70px rgba(40,20,80,.12);
+}
+
+.title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.title .icon{
+  font-size:55px;
+}
+
+.title h1{
+  margin:10px 0;
+  font-size:36px;
+  background:linear-gradient(90deg,#7c3aed,#ec4899);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.title p{
+  opacity:.65;
+}
+
+/* Payment methods */
+
+.methods{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.method{
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  background:linear-gradient(
+    135deg,
+    rgba(124,58,237,.08),
+    rgba(236,72,153,.08)
+  );
+}
+
+.method-icon{
+  font-size:42px;
+}
+
+.method h3{
+  margin:8px 0;
+}
+
+.number{
+  color:#7c3aed;
+  font-size:20px;
+  font-weight:900;
+}
+
+/* Instructions */
+
+.instructions{
+  padding:20px;
+  margin-bottom:25px;
+  border-radius:18px;
+  background:#f7f3ff;
+}
+
+.instructions h3{
+  margin-bottom:12px;
+}
+
+.instructions ol{
+  padding-left:22px;
+  line-height:1.9;
+}
+
+/* Form */
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:7px;
+  font-weight:bold;
+}
+
+.form-group input,
+.form-group select{
+  width:100%;
+  padding:15px;
+  border:1px solid #ddd;
+  border-radius:13px;
+  outline:none;
+  font-size:16px;
+  background:white;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+  border-color:#7c3aed;
+  box-shadow:0 0 0 3px rgba(124,58,237,.1);
+}
+
+.submit-btn{
+  width:100%;
+  border:0;
+  padding:16px;
+  border-radius:15px;
+  color:white;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+  box-shadow:0 12px 30px rgba(124,58,237,.25);
+  transition:.25s;
+}
+
+.submit-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* Notice */
+
+.notice{
+  margin-top:20px;
+  padding:15px;
+  border-radius:14px;
+  background:#fff7ed;
+  color:#9a3412;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* Success */
+
+.success{
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  border-radius:18px;
+  background:#ecfdf5;
+  color:#166534;
+  text-align:center;
+}
+
+.success.show{
+  display:block;
+}
+
+/* Responsive */
+
+@media(max-width:600px){
+
+  .container{
+    padding:15px 12px 40px;
+  }
+
+  .payment-card{
+    padding:20px;
+    border-radius:22px;
+  }
+
+  .title h1{
+    font-size:30px;
+  }
+
+  .methods{
+    grid-template-columns:1fr;
+  }
+
+  .header{
+    margin-bottom:18px;
+  }
+
+  .logo{
+    font-size:18px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+
+  <div class="header">
+
+    <a href="index.html" class="logo">
+      <span class="logo-icon">🛍️</span>
+      <span>Noor Store</span>
+    </a>
+
+    <a href="index.html" class="home-btn">
+      🏠 Home
+    </a>
+
+  </div>
+
+
+  <!-- Payment -->
+
+  <div class="payment-card">
+
+    <div class="title">
+
+      <div class="icon">💳</div>
+
+      <h1>Secure Payment</h1>
+
+      <p>
+        bKash অথবা Nagad দিয়ে সহজে payment করুন
+      </p>
+
+    </div>
+
+
+    <!-- Payment Methods -->
+
+    <div class="methods">
+
+      <div class="method">
+
+        <div class="method-icon">
+          💗
+        </div>
+
+        <h3>bKash</h3>
+
+        <div class="number">
+          01806330140
+        </div>
+
+      </div>
+
+
+      <div class="method">
+
+        <div class="method-icon">
+          💜
+        </div>
+
+        <h3>Nagad</h3>
+
+        <div class="number">
+          01806330140
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- Instructions -->
+
+    <div class="instructions">
+
+      <h3>📌 Payment করার নিয়ম</h3>
+
+      <ol>
+
+        <li>
+          bKash অথবা Nagad খুলুন।
+        </li>
+
+        <li>
+          উপরের নম্বরে payment করুন।
+        </li>
+
+        <li>
+          Payment-এর পর Transaction ID সংগ্রহ করুন।
+        </li>
+
+        <li>
+          নিচের form পূরণ করুন।
+        </li>
+
+        <li>
+          Confirm চাপলে WhatsApp-এ order details যাবে।
+        </li>
+
+      </ol>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <form id="paymentForm">
+
+      <div class="form-group">
+
+        <label for="method">
+          💳 Payment Method
+        </label>
+
+        <select id="method" required>
+
+          <option value="">
+            Select Payment Method
+          </option>
+
+          <option value="bKash">
+            💗 bKash
+          </option>
+
+          <option value="Nagad">
+            💜 Nagad
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="name">
+          👤 Customer Name
+        </label>
+
+        <input
+          id="name"
+          type="text"
+          placeholder="আপনার নাম"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="mobile">
+          📱 Mobile Number
+        </label>
+
+        <input
+          id="mobile"
+          type="tel"
+          placeholder="01XXXXXXXXX"
+          pattern="01[0-9]{9}"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="amount">
+          💰 Payment Amount
+        </label>
+
+        <input
+          id="amount"
+          type="number"
+          min="1"
+          placeholder="যেমন: 1500"
+          required
+        >
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="trx">
+          🧾 Transaction ID
+        </label>
+
+        <input
+          id="trx"
+          type="text"
+          placeholder="Transaction ID লিখুন"
+          required
+        >
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="submit-btn">
+
+        📲 Confirm Payment & Send Order
+
+      </button>
+
+    </form>
+
+
+    <div class="notice">
+
+      ⚠️ <strong>Important:</strong>
+      Payment করার আগে নম্বরটি ভালোভাবে যাচাই করুন।
+      Transaction ID সঠিকভাবে লিখুন।
+
+    </div>
+
+
+    <div id="success" class="success">
+
+      <h3>✅ Payment Details Ready!</h3>
+
+      <p>
+        এখন WhatsApp-এ আপনার order details পাঠানো হবে।
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+document
+  .getElementById("paymentForm")
+  .addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+
+    const method =
+      document
+      .getElementById("method")
+      .value;
+
+    const name =
+      document
+      .getElementById("name")
+      .value
+      .trim();
+
+    const mobile =
+      document
+      .getElementById("mobile")
+      .value
+      .trim();
+
+    const amount =
+      document
+      .getElementById("amount")
+      .value
+      .trim();
+
+    const trx =
+      document
+      .getElementById("trx")
+      .value
+      .trim();
+
+
+    if(!method || !name || !mobile || !amount || !trx){
+
+      alert("⚠️ সব তথ্য পূরণ করুন।");
+
+      return;
+
+    }
+
+
+    const message =
+
+      "🛍️ *NOOR STORE PAYMENT*%0A%0A" +
+
+      "👤 Customer: " +
+      encodeURIComponent(name) +
+      "%0A" +
+
+      "📱 Mobile: " +
+      encodeURIComponent(mobile) +
+      "%0A" +
+
+      "💳 Payment Method: " +
+      encodeURIComponent(method) +
+      "%0A" +
+
+      "💰 Amount: ৳" +
+      encodeURIComponent(amount) +
+      "%0A" +
+
+      "🧾 Transaction ID: " +
+      encodeURIComponent(trx) +
+      "%0A%0A" +
+
+      "✅ Payment details submitted.";
+
+
+    document
+      .getElementById("success")
+      .classList.add("show");
+
+
+    const whatsappNumber =
+      "8801806330140";
+
+
+    setTimeout(function(){
+
+      window.open(
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        message,
+        "_blank"
+      );
+
+    },500);
+
+  });
+
+</script>
+
+</body>
+</html>
